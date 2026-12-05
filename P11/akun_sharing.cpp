@@ -1,5 +1,5 @@
-// Layanan Sharing Akun Digital, tahap 2: bacaBulat, tampilkanPaket, cetakRekap, dan indeksTerlaris
-// sudah dirinci; layaniPesanan dan cetakStruk masih stub. main tidak berubah sedikit pun dari tahap 1.
+// Layanan Sharing Akun Digital, tahap 3 (lengkap): seluruh fungsi sudah dirinci;
+// main tidak berubah sedikit pun dari tahap 1 dan tidak ada warning unused parameter.
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -65,9 +65,33 @@ void tampilkanPaket(const string nama[], const int harga[], const int sisa[], in
     }
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Satu pelanggan: pilih paket berulang sampai 0, catat di larik pesan, cetak struk, lalu
+// kurangi sisa dan tambah terambil (dua larik milik main yang memang boleh diubah).
 void layaniPesanan(const string nama[], const int harga[], int sisa[], int terambil[], int jumlah) {
-    cout << "[belum dirinci] layaniPesanan\n";
+    int pesan[MAKS_PAKET] = {};
+    tampilkanPaket(nama, harga, sisa, jumlah);
+
+    int nomor = bacaBulat("Nomor paket (0 selesai)", 0, jumlah);
+    while (nomor != 0) {
+        int i = nomor - 1;
+        int tersedia = sisa[i] - pesan[i];
+        if (tersedia == 0) {
+            cout << "Slot " << nama[i] << " habis.\n";
+        } else {
+            cout << "Sisa " << nama[i] << ": " << tersedia << "\n";
+            int banyak = bacaBulat("Banyak", 1, tersedia);
+            pesan[i] += banyak;
+        }
+        nomor = bacaBulat("Nomor paket (0 selesai)", 0, jumlah);
+    }
+
+    int total = cetakStruk(nama, harga, pesan, jumlah);
+    if (total > 0) {
+        for (int i = 0; i < jumlah; i++) {
+            sisa[i] -= pesan[i];
+            terambil[i] += pesan[i];
+        }
+    }
 }
 
 // Rekap seluruh slot terambil sejak layanan dibuka, termasuk paket terlaris.
@@ -77,10 +101,9 @@ void cetakRekap(const string nama[], const int harga[], const int terambil[], in
     cout << "\n--- Rekap Pemasukan ---\n";
     for (int i = 0; i < jumlah; i++) {
         if (terambil[i] > 0) {
-            int sub = terambil[i] * harga[i];
             cout << left << setw(15) << nama[i] << right << setw(4) << terambil[i]
-                 << " x " << setw(6) << harga[i] << " = " << setw(7) << sub << "\n";
-            total += sub;
+                 << " x " << setw(6) << harga[i] << " = " << setw(7) << terambil[i] * harga[i] << "\n";
+            total += terambil[i] * harga[i];
             slot += terambil[i];
         }
     }
@@ -107,10 +130,23 @@ int bacaBulat(string label, int bawah, int atas) {
     return n;
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Mencetak struk dari larik pesan dan mengembalikan totalnya (0 kalau tidak ada yang dipesan).
 int cetakStruk(const string nama[], const int harga[], const int pesan[], int jumlah) {
-    cout << "[belum dirinci] cetakStruk\n";
-    return 0;
+    int total = 0;
+    cout << "\n--- Struk ---\n";
+    for (int i = 0; i < jumlah; i++) {
+        if (pesan[i] > 0) {
+            cout << left << setw(15) << nama[i] << right << setw(3) << pesan[i]
+                 << " x " << setw(6) << harga[i] << " = " << setw(7) << pesan[i] * harga[i] << "\n";
+            total += pesan[i] * harga[i];
+        }
+    }
+    if (total == 0) {
+        cout << "Tidak ada pesanan.\n";
+    } else {
+        cout << "Total           : " << total << "\n";
+    }
+    return total;
 }
 
 // Indeks paket dengan slot terambil terbanyak.

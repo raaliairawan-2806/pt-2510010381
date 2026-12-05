@@ -6,7 +6,7 @@ Rancangan ini dibuat sebelum `akun_sharing.cpp` ditulis; kode mengikuti bagan da
 
 Admin layanan sharing akun digital melayani pelanggan satu per satu: pelanggan memilih paket langganan dan jumlah slot yang diambil, admin menghitung total tagihan, mencetak struk, dan sisa slot berkurang. Di akhir hari admin ingin tahu total pemasukan dan paket paling diminati. Pengguna: satu admin, di satu komputer, lewat terminal.
 
-## 2. Data yang disimpan (larik sejajar, indeks yang sama = satu menu)
+## 2. Data yang disimpan (larik sejajar, indeks yang sama = satu paket)
 
 | Larik | Tipe | Isi | Berubah selama program? |
 |---|---|---|---|
@@ -27,7 +27,7 @@ main
 |   |- bacaBulat
 |   |- cetakStruk   (tingkat 2)
 |- cetakRekap       (tingkat 1)
-|- indeksTerlaris (tingkat 2)
+|   |- indeksTerlaris (tingkat 2)
 ```
 
 ## 4. Tabel fungsi
@@ -51,6 +51,6 @@ main
 ## 6. Uji yang direncanakan
 
 - Ambil 2 Spotify Sharing (15000) dan 3 Canva Pro (12000): struk 66000, sisa slot berkurang.
-- Minta 10 slot saat sisa 4: ditolak; ambil 4 lalu minta lagi: "slot penuh".
+- Minta 10 slot saat sisa 4: ditolak; ambil 4 lalu minta lagi: "Slot ... habis.".
 - Ketik `abc` pada nomor paket: ditolak, tidak ada perulangan tanpa akhir.
 - Rekap: Spotify Sharing 2, Canva Pro 3, total 66000, terlaris Canva Pro.
