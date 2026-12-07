@@ -6,10 +6,10 @@ using namespace std;
 int main() {
     string nama;
     string npm;
-    int kehadiran;
+    double kehadiran;
     double mingguan;
-    int uts;
-    int uas;
+    double uts;
+    double uas;
     
     cout << "=== SiNilai v0.1 ===\n";
     cout << "Nama      : ";
